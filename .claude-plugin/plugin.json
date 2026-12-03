@@ -1,7 +1,7 @@
 {
   "name": "delivr",
   "displayName": "Delivr",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "See which people and companies are researching what you sell, build audiences, check website visitors and report on campaigns from your Delivr account.",
   "author": { "name": "Delivr.ai", "url": "https://www.delivr.ai" },
   "homepage": "https://docs.delivr.ai/docs/connect-mcp",

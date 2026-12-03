@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "delivr",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "See which people and companies are researching what you sell, build audiences, check website visitors and report on campaigns from your Delivr account.",
   "author": {
     "name": "Delivr.ai",
@@ -99,7 +99,7 @@
         "countries": [
           "US"
         ],
-        "release_notes": "Initial release."
+        "release_notes": "Skills now scope website statistics and visitor lists to the chosen pixel, and say that a full page of companies repeats the free preview."
       }
     }
   }

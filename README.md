@@ -30,13 +30,13 @@ Install the [Delivr plugin for ChatGPT](https://chatgpt.com/plugins/plugin_asdk_
 
 ### Other agents
 
-If your agent connects to remote MCP servers, add `https://api.delivr.ai/mcp`. The [setup guide](https://docs.delivr.ai/docs/connect-mcp) shows each client.
+The [setup guide](https://docs.delivr.ai/docs/connect-mcp) shows how to connect each client. Some clients, such as Cursor, cannot use Delivr sign-in and connect with an organization API key instead.
 
 ## Permissions and usage
 
 You sign in with your Delivr account and approve the permissions the agent gets. The agent can never do more than you can do in the dashboard. Within those permissions it can make changes, such as pausing a campaign, setting a budget or deleting an export. Launching a campaign stays in the dashboard.
 
-Most tools are free. Tools that return people or company records count toward your Delivr usage. Lookups show a price quote before anything runs.
+Most tools are free. Tools that return people or company records count toward your Delivr usage. Person and company intent lookups show a price quote and run only after you agree. Visitor lists and full pages of companies count when they run, so the skills ask how many you want first.
 
 ## Support
 
