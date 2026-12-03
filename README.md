@@ -22,7 +22,7 @@ You need a Delivr account.
 /plugin install delivr@delivr
 ```
 
-On first use, Claude Code opens a browser so you can sign in to Delivr.
+Then run `/mcp`, select **delivr**, and sign in to Delivr in the browser.
 
 ### ChatGPT
 
@@ -34,7 +34,7 @@ If your agent connects to remote MCP servers, add `https://api.delivr.ai/mcp`. T
 
 ## Permissions and usage
 
-You sign in with your Delivr account and approve the permissions the agent gets. The agent can never do more than you can do in the dashboard. Some actions, such as launching a campaign, stay in the dashboard.
+You sign in with your Delivr account and approve the permissions the agent gets. The agent can never do more than you can do in the dashboard. Within those permissions it can make changes, such as pausing a campaign, setting a budget or deleting an export. Launching a campaign stays in the dashboard.
 
 Most tools are free. Tools that return people or company records count toward your Delivr usage. Lookups show a price quote before anything runs.
 
