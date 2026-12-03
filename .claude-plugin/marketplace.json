@@ -1,0 +1,12 @@
+{
+  "name": "delivr",
+  "description": "Delivr plugins for AI agents.",
+  "owner": { "name": "Delivr.ai", "url": "https://www.delivr.ai" },
+  "plugins": [
+    {
+      "name": "delivr",
+      "source": "./",
+      "description": "See which people and companies are researching what you sell, build audiences, check website visitors and report on campaigns from your Delivr account."
+    }
+  ]
+}

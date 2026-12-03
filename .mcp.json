@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "delivr": {
+      "type": "http",
+      "url": "https://api.delivr.ai/mcp"
+    }
+  }
+}
