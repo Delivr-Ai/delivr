@@ -23,7 +23,8 @@ if (!portableUrl || portableUrl !== claudeUrl) {
 for (const dir of readdirSync("skills")) {
   const text = readFileSync(`skills/${dir}/SKILL.md`, "utf8");
   const frontmatter = text.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n/)?.[1] ?? "";
-  const name = frontmatter.match(/^name:\s*(.+)$/m)?.[1]?.trim();
+  const names = [...frontmatter.matchAll(/^name:\s*(.+)$/gm)].map((m) => m[1].trim());
+  const name = names.length === 1 ? names[0] : `${names.length} name keys`;
   if (name !== dir) errors.push(`skills/${dir}/SKILL.md: name is ${name}, expected ${dir}`);
 }
 
