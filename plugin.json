@@ -1,0 +1,106 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "delivr",
+  "version": "1.1.1",
+  "description": "See which people and companies are researching what you sell, build audiences, check website visitors and report on campaigns from your Delivr account.",
+  "author": {
+    "name": "Delivr.ai",
+    "url": "https://www.delivr.ai"
+  },
+  "homepage": "https://docs.delivr.ai/docs/connect-mcp",
+  "repository": "https://github.com/Delivr-Ai/delivr",
+  "license": "Apache-2.0",
+  "keywords": [
+    "intent-data",
+    "b2b",
+    "audiences",
+    "website-visitors",
+    "mcp"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Delivr",
+        "shortDescription": "Person-level B2B intent data",
+        "longDescription": "Delivr is a customer data platform for person-based intent. Connect your Delivr account and ask ChatGPT which people and companies are researching what you sell, then act on it without opening the dashboard.\n\nWhat you can do:\n- Build audiences in plain language: describe the people, the companies and the subject they research, preview the estimated size, then save.\n- Find in-market accounts: see which companies are researching your topics, and what named people or companies are researching.\n- See who visited your website, and check that your Delivr pixel is installed and sending events.\n- Check audiences and exports: size, readiness, a masked sample, and how recent deliveries ran.\n- Report on Delivr DSP campaigns: performance, delivery breakdowns and site visits, and draft new campaigns for a person to launch.\n- Answer account questions: usage by meter, budgets and invoices.\n\nPermissions: you sign in with your Delivr account and approve the permissions ChatGPT gets. ChatGPT can never do more than you can do in the dashboard, and some actions, such as launching a campaign, stay in the dashboard. Lookups of people or companies ask you to confirm before they run.\n\nRequires a Delivr account.",
+        "developerName": "Delivr.ai",
+        "category": "Data & Analytics",
+        "websiteURL": "https://www.delivr.ai",
+        "supportURL": "https://www.delivr.ai/contact",
+        "privacyPolicyURL": "https://www.delivr.ai/privacy",
+        "termsOfServiceURL": "https://www.delivr.ai/terms",
+        "defaultPrompt": [
+          "Which companies are researching CRM software this week?",
+          "Is the pixel on my website sending events?",
+          "How did my campaigns perform over the last 30 days?"
+        ],
+        "logo": "./assets/logo.png",
+        "composerIcon": "./assets/icon.png",
+        "capabilities": [
+          "Build intent audiences from a plain-language description, previewed before saving",
+          "Find companies and people researching a subject, with a price quote before paid lookups",
+          "Check website pixel tracking and visitor identification",
+          "Report on audiences, exports, Delivr DSP campaigns and usage"
+        ]
+      },
+      "onboardingSkill": "./skills/get-started/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Find the projects the signed-in user can reach",
+              "prompt": "Which Delivr projects can I reach?",
+              "tools_triggered": "list_workspaces",
+              "expected_behavior": "Lists the projects in the Delivr Marketplace Review organization with their organization and enterprise names."
+            },
+            {
+              "description": "Size an existing audience",
+              "prompt": "List the audiences in my Delivr project and tell me how many people the largest one reaches.",
+              "tools_triggered": "list_workspaces, list_audiences, get_audience_size",
+              "expected_behavior": "Lists the project's audiences, picks the largest, and reports its distinct people, emails and mobile ids."
+            },
+            {
+              "description": "Preview a new intent audience without saving it",
+              "prompt": "Plan an audience of finance directors at US companies with 101 to 1000 employees researching accounting software. Show me what you would create before saving anything.",
+              "tools_triggered": "list_topics, create_audience_plan",
+              "expected_behavior": "Finds accounting software intent topics and previews the persona, account and intent audience it would create, with any warnings, and saves nothing until the user agrees."
+            },
+            {
+              "description": "Find intent topics for a subject",
+              "prompt": "Which Delivr intent topics cover CRM software, and what keywords does the closest one match on?",
+              "tools_triggered": "list_topics, get_topic",
+              "expected_behavior": "Lists matching CRM intent topics by name and reads one topic's description and keywords."
+            },
+            {
+              "description": "Check whether an audience is ready to use",
+              "prompt": "Is my audience called People researching CRM software ready to use, and how many people does it reach?",
+              "tools_triggered": "list_audiences, check_audience_readiness, get_audience_size",
+              "expected_behavior": "Finds that audience, reports whether its build has finished and its output is usable now, and gives its count of people."
+            }
+          ],
+          "negative": [
+            {
+              "description": "General knowledge unrelated to Delivr",
+              "prompt": "What is the capital of Australia?"
+            },
+            {
+              "description": "Travel booking, which Delivr does not do",
+              "prompt": "Book me a flight from Seattle to Denver next Friday."
+            },
+            {
+              "description": "Creative writing with no account data",
+              "prompt": "Write a short poem about autumn leaves."
+            }
+          ]
+        },
+        "commerce": false
+      },
+      "publication": {
+        "countries": [
+          "US"
+        ],
+        "release_notes": "Skills now scope website statistics and visitor lists to the chosen pixel, and say that a full page of companies repeats the free preview."
+      }
+    }
+  }
+}
