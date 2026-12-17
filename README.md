@@ -26,7 +26,7 @@ Then run `/mcp`, select **delivr**, and sign in to Delivr in the browser.
 
 ### Claude
 
-Connect [Delivr from Claude's connector directory](https://claude.ai/directory/connectors/delivr). That connector covers company intent, audiences, campaigns, website tracking setup and billing, with no tools for named people, website visitors, events or exports. For those, and for this plugin's people and pixel-event steps, add a custom connector in Claude with the URL `https://api.delivr.ai/mcp`.
+Connect [Delivr from Claude's connector directory](https://claude.ai/directory/connectors/delivr). That connector covers company intent, audiences, campaigns, website tracking setup and billing, with no tools for named people, website visitors, events or exports. For those, add a custom connector in Claude with the URL `https://api.delivr.ai/mcp`. Either connector gives Claude the tools only; this plugin's four skills install with the plugin in Claude Code, as above.
 
 ### ChatGPT
 
