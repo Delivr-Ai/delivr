@@ -24,6 +24,10 @@ You need a Delivr account.
 
 Then run `/mcp`, select **delivr**, and sign in to Delivr in the browser.
 
+### Claude
+
+Connect [Delivr from Claude's connector directory](https://claude.ai/directory/connectors/delivr). That connector covers company intent, audiences, campaigns, website tracking setup and billing, with no tools for named people, website visitors, events or exports. For those, add a custom connector in Claude with the URL `https://api.delivr.ai/mcp`. Either connector gives Claude the tools only; this plugin's four skills install with the plugin in Claude Code, as above.
+
 ### ChatGPT
 
 Install the [Delivr plugin for ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6af21a6c63d081919c72d88001c7f73c).
