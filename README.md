@@ -22,7 +22,7 @@ You need a Delivr account.
 /plugin install delivr@delivr
 ```
 
-Then run `/mcp`, select **delivr**, and sign in to Delivr in the browser.
+Then run `/mcp`, select **plugin:delivr:delivr**, and sign in to Delivr in the browser.
 
 ### Claude
 
